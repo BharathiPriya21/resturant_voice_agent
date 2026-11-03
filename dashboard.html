@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banana Leaf — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="brand">
+        <span class="brand-mark">🍃</span>
+        <span class="brand-name">Banana Leaf</span>
+      </div>
+      <div class="nav-links">
+        <a href="/">← Website</a>
+      </div>
+      <a href="/#order" class="nav-cta">Open AI Order</a>
+    </nav>
+
+    <main class="dash-main">
+      <header class="dash-head">
+        <p class="eyebrow">Restaurant dashboard</p>
+        <h1>AI Voice Order Management</h1>
+      </header>
+
+      <div class="tabs" id="tabs">
+        <button data-tab="voice">🎙️ Voice Orders</button>
+        <button data-tab="conversations">💬 Conversations</button>
+        <button data-tab="menu">🍽️ Menu &amp; Availability</button>
+        <button data-tab="orders">📋 Order Tracking</button>
+      </div>
+
+      <!-- 1. AI Voice Order Management -->
+      <section class="tab-panel" id="tab-voice">
+        <div class="stats" id="stats"></div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Incoming orders</h3>
+            <div id="latestOrders"></div>
+          </div>
+          <div class="panel">
+            <h3>Live conversations</h3>
+            <div id="liveChats"></div>
+          </div>
+        </div>
+        <div class="three-col">
+          <div class="panel"><h3>Top selling items</h3><div id="topItems"></div></div>
+          <div class="panel"><h3>Order status</h3><div id="statusBars"></div></div>
+          <div class="panel"><h3>Pickup vs Delivery</h3><div id="typeSplit"></div></div>
+        </div>
+        <div class="panel">
+          <h3>Orders — last 7 days</h3>
+          <div id="weekChart" class="week"></div>
+        </div>
+      </section>
+
+      <!-- 2. Conversational AI Monitoring -->
+      <section class="tab-panel" id="tab-conversations">
+        <div class="split">
+          <div class="panel chat-list" id="chatList"></div>
+          <div class="panel" id="chatView"></div>
+        </div>
+      </section>
+
+      <!-- 3. Menu & Availability Management -->
+      <section class="tab-panel" id="tab-menu">
+        <div class="panel">
+          <h3>Add item</h3>
+          <div class="toolbar">
+            <input id="newName" placeholder="Item name" />
+            <input id="newCategory" placeholder="Category" />
+            <input id="newImage" placeholder="Image URL (optional)" />
+            <input id="newPrice" type="number" min="0" placeholder="Price ₹" />
+            <button class="btn-solid" id="addItemBtn">Add</button>
+          </div>
+        </div>
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr><th>Photo</th><th>Item</th><th>Category</th><th>Price (₹)</th><th>Available</th><th></th></tr>
+            </thead>
+            <tbody id="menuTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Centralized Order Tracking -->
+      <section class="tab-panel" id="tab-orders">
+        <div class="panel">
+          <div class="toolbar">
+            <input id="orderSearch" placeholder="Search name, phone, item, order ID" />
+            <select id="orderFilter"></select>
+            <button class="btn-solid" id="exportBtn">Export CSV</button>
+            <button class="btn-solid btn-danger" id="resetBtn">Clear all data</button>
+          </div>
+        </div>
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Date</th><th>Time</th><th>Customer</th><th>Phone</th><th>Item</th>
+                <th>Qty</th><th>Type</th><th>Address</th><th>Est. time</th><th>Total</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="orderTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/dashboard.js"></script>
+  </body>
+</html>

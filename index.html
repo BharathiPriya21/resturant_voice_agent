@@ -1,4 +1,4 @@
-
+<!-- 
 
 <!doctype html>
 <html lang="en">
@@ -12,11 +12,10 @@
     
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="./src/style.css">
-  <!-- <script src="./src/main.js" defer></script> -->
+  
   </head>
   <body>
     <div id="app">
-      <!-- NAV -->
       <nav class="site-nav">
         <div class="brand">
           <span class="brand-mark">🍃</span>
@@ -25,11 +24,11 @@
         <div class="nav-links">
           <a href="#menu">Menu</a>
           <a href="#order">Order</a>
+          <a href="/dashboard.html">Dashboard</a>
         </div>
         <a href="#order" class="nav-cta">Order Now</a>
       </nav>
 
-      <!-- HERO -->
       <header class="hero">
         <div class="hero-media">
           <img
@@ -56,7 +55,6 @@
         </div>
       </header>
 
-      <!-- MENU -->
       <section class="menu" id="menu">
         <div class="section-head">
           <p class="eyebrow">From the kitchen</p>
@@ -160,6 +158,253 @@
               <p class="price">₹90</p>
             </div>
           </div>
+
+        </div>
+      </section>
+
+      <section class="ai-section" id="order">
+        <div class="ai-section-inner">
+
+          <div class="ai-intro">
+            <p class="eyebrow">No app. No hold music.</p>
+            <h2>Order by voice, in plain English.</h2>
+            <p class="ai-intro-sub">
+              Tap start, say your name, and let our assistant take it from
+              there &mdash; pickup or delivery, your way.
+            </p>
+            <ul class="ai-steps">
+              <li><span class="step-no">1</span> Tell us your name &amp; number</li>
+              <li><span class="step-no">2</span> Choose pickup or delivery</li>
+              <li><span class="step-no">3</span> Say what you'd like to eat</li>
+              <li><span class="step-no">4</span> Confirm &amp; we'll get cooking</li>
+            </ul>
+          </div>
+
+          <div class="chat-widget">
+            <div class="chat-header">
+              <div class="chat-header-avatar">🍃</div>
+              <div class="chat-header-text">
+                <strong>Order Assistant</strong>
+                <span id="agent-status">Tap "Start AI Order" to begin</span>
+              </div>
+              <button class="chat-restart" onclick="startOrder()" title="Start new order">↻</button>
+            </div>
+
+            <div class="chat-progress"><div class="chat-progress-fill" id="progressFill"></div></div>
+
+            <div id="chatBox" class="chat-body">
+              <div class="chat-empty">
+                Welcome! Click <strong>Start AI Order</strong> to begin 🍃
+              </div>
+            </div>
+
+            <div class="chat-input-row">
+              <button class="mic-btn" id="micBtn" onclick="startVoice()" title="Speak">🎤</button>
+              <input
+                type="text"
+                id="userInput"
+                placeholder="Type your reply..."
+                onkeydown="if(event.key==='Enter') sendMessage()"
+              >
+              <button class="send-btn" onclick="sendMessage()">Send</button>
+            </div>
+
+            <button class="start-order-btn" onclick="startOrder()">
+              Start AI Order
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <footer>
+        <p>🍃 Banana Leaf Restaurant &nbsp;&middot;&nbsp; © 2026</p>
+      </footer>
+
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>  -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banana Leaf Restaurant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+
+      <!-- NAV -->
+      <nav class="site-nav">
+        <div class="brand">
+          <span class="brand-mark">🍃</span>
+          <span class="brand-name">Banana Leaf</span>
+        </div>
+        <div class="nav-links">
+          <a href="#menu">Menu</a>
+          <a href="#features">Features</a>
+          <a href="#order">Order</a>
+          <a href="/dashboard.html">Dashboard</a>
+        </div>
+        <a href="#order" class="nav-cta">Order Now</a>
+      </nav>
+
+      <!-- HERO -->
+      <header class="hero">
+        <div class="hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop"
+            alt="Banana Leaf Restaurant spread"
+          />
+          <div class="hero-media-fade"></div>
+        </div>
+
+        <div class="hero-content">
+          <p class="eyebrow">Madurai Style &middot; Since 1998</p>
+          <h1>Authentic South Indian,<br>served the way it should be.</h1>
+          <p class="hero-sub">
+            Slow-cooked biryanis, stone-ground batters, and chettinad spice
+            blends &mdash; order in seconds with our AI ordering assistant,
+            by voice or by text.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+              Start Your Order
+            </button>
+            <a href="#menu" class="btn-ghost">View Menu</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- MENU -->
+      <section class="menu" id="menu">
+        <div class="section-head">
+          <p class="eyebrow">From the kitchen</p>
+          <h2>Popular Dishes</h2>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="features" id="features">
+        <div class="section-head">
+          <p class="eyebrow">Restaurant dashboard</p>
+          <h2>AI Voice Order Management</h2>
+          <p class="section-sub">
+            Monitor customer voice interactions, review incoming orders, and track
+            order confirmations through an intelligent ordering interface.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+
+          <!-- 1. Voice order (wide) -->
+          <article class="feature-card feature-wide">
+            <div class="feature-img screen-wrap">
+              <div class="screen">
+                <div class="screen-bar"><i></i><i></i><i></i><span>Live Voice Order</span></div>
+                <div class="screen-body voice-screen">
+                  <div class="voice-listen">
+                    <div class="wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+                    <p>🎤 Listening…</p>
+                    <small>"One chicken biryani, pickup please"</small>
+                  </div>
+                  <div class="order-card">
+                    <div class="order-card-top"><strong>Incoming order</strong><span class="badge b-pending">Pending</span></div>
+                    <div class="kv"><span>Customer</span><b>Arun</b></div>
+                    <div class="kv"><span>Item</span><b>Chicken Biryani × 2</b></div>
+                    <div class="kv"><span>Type</span><b>Pickup</b></div>
+                    <div class="kv"><span>Ready in</span><b>12-20 mins</b></div>
+                  </div>
+                </div>
+              </div>
+              <span class="feature-badge">🎙️</span>
+            </div>
+            <div class="feature-body">
+              <p class="eyebrow">Voice Orders</p>
+              <h3>AI Voice Order Management</h3>
+              <p>Monitor customer voice interactions, review incoming orders, and track
+                 order confirmations through an intelligent ordering interface.</p>
+              <a class="feature-link" href="/dashboard.html#voice">Open screen →</a>
+            </div>
+          </article>
+
+          <!-- 2. Conversation monitoring -->
+          <article class="feature-card">
+            <div class="feature-img screen-wrap">
+              <div class="screen">
+                <div class="screen-bar"><i></i><i></i><i></i><span>Conversation #1042</span></div>
+                <div class="screen-body chat-screen">
+                  <div class="b b-bot">Welcome to Banana Leaf 🍃 What would you like?</div>
+                  <div class="b b-user">Do you have fish fry?</div>
+                  <div class="b b-bot">Yes! Fish Fry is ₹220. Add it?</div>
+                  <div class="b b-user">Yes, 2 please</div>
+                  <div class="chat-status">✅ Order confirmed</div>
+                </div>
+              </div>
+              <span class="feature-badge">💬</span>
+            </div>
+            <div class="feature-body">
+              <h3>Conversational AI Monitoring</h3>
+              <p>Track AI conversations, understand customer requests, and manage
+                 interactions from initial menu enquiries to final order confirmation.</p>
+              <a class="feature-link" href="/dashboard.html#conversations">Open screen →</a>
+            </div>
+          </article>
+
+          <!-- 3. Menu management -->
+          <article class="feature-card">
+            <div class="feature-img screen-wrap">
+              <div class="screen">
+                <div class="screen-bar"><i></i><i></i><i></i><span>Menu Manager</span></div>
+                <div class="screen-body">
+                  <div class="row head"><span>Item</span><span>Price</span><span>Available</span></div>
+                  <div class="row"><span>Chicken Biryani</span><span>₹220</span><span class="tog on"></span></div>
+                  <div class="row"><span>Fish Fry</span><span>₹220</span><span class="tog on"></span></div>
+                  <div class="row"><span>Chicken 65</span><span>₹190</span><span class="tog"></span></div>
+                  <div class="row"><span>Masala Dosa</span><span>₹90</span><span class="tog on"></span></div>
+                  <div class="row"><span>Poori</span><span>₹70</span><span class="tog"></span></div>
+                </div>
+              </div>
+              <span class="feature-badge">🍽️</span>
+            </div>
+            <div class="feature-body">
+              <h3>Menu &amp; Availability Management</h3>
+              <p>Update food items, pricing, categories, and availability so customers
+                 get accurate menu information during voice conversations.</p>
+              <a class="feature-link" href="/dashboard.html#menu">Open screen →</a>
+            </div>
+          </article>
+
+          <!-- 4. Order tracking -->
+          <article class="feature-card">
+            <div class="feature-img screen-wrap">
+              <div class="screen">
+                <div class="screen-bar"><i></i><i></i><i></i><span>All Orders</span></div>
+                <div class="screen-body">
+                  <div class="row head r4"><span>ID</span><span>Customer</span><span>Type</span><span>Status</span></div>
+                  <div class="row r4"><span>#1042</span><span>Arun</span><span>Pickup</span><span class="badge b-pending">Pending</span></div>
+                  <div class="row r4"><span>#1041</span><span>Priya</span><span>Delivery</span><span class="badge b-ok">Confirmed</span></div>
+                  <div class="row r4"><span>#1040</span><span>Karthik</span><span>Pickup</span><span class="badge b-done">Delivered</span></div>
+                  <div class="row r4"><span>#1039</span><span>Divya</span><span>Delivery</span><span class="badge b-done">Delivered</span></div>
+                </div>
+              </div>
+              <span class="feature-badge">📋</span>
+            </div>
+            <div class="feature-body">
+              <h3>Centralized Order Tracking</h3>
+              <p>Access confirmed orders, customer details, order statuses, and
+                 transaction records from one organized restaurant management system.</p>
+              <a class="feature-link" href="/dashboard.html#orders">Open screen →</a>
+            </div>
+          </article>
 
         </div>
       </section>
